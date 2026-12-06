@@ -20,6 +20,10 @@ Core/DB.lua
 
 Locales/enUS.lua
 Locales/enUS_v1.lua
+Locales/deDE.lua
+Locales/frFR.lua
+Locales/esES.lua
+Locales/itIT.lua
 
 UI/Widgets.lua
 UI/Toast.lua
