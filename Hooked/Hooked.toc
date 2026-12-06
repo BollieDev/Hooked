@@ -1,0 +1,45 @@
+## Interface: 16001
+## Title: Hooked! 2.0
+## Notes: Fishing zen mode — one-key fishing, HUD, lure bar, zen clock, gear swap and logbook.|nType /hooked or /hk, or click the minimap button.
+## Author: Bollie
+## Version: 2.0.0
+## IconTexture: Interface\AddOns\Hooked\Media\minimap.tga
+## SavedVariables: Hooked2DB, Hooked2CharDB
+## LoadSavedVariablesFirst: 1
+## DefaultState: enabled
+## X-Category: Professions
+
+Libs/LibStub/LibStub.lua
+Libs/CallbackHandler-1.0/CallbackHandler-1.0.lua
+Libs/LibDataBroker-1.1.lua
+
+Core/Init.lua
+Core/Events.lua
+Core/Theme.lua
+Core/DB.lua
+
+Locales/enUS.lua
+
+UI/Widgets.lua
+UI/Toast.lua
+UI/Shell.lua
+UI/Minimap.lua
+
+Options/Options.lua
+
+Modules/Slash.lua
+
+Fishing/Init.lua
+Fishing/Data.lua
+Fishing/Modules/Engine.lua
+Fishing/Modules/Catch.lua
+Fishing/Modules/Audio.lua
+Fishing/Modules/GearSwap.lua
+Fishing/Modules/LureBar.lua
+Fishing/Modules/BagWin.lua
+Fishing/Modules/LDB.lua
+Fishing/UI/CtrlBar.lua
+Fishing/UI/GearWin.lua
+Fishing/UI/Hud.lua
+Fishing/UI/ZenClock.lua
+Fishing/UI/Page.lua
