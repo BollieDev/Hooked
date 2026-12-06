@@ -2,7 +2,7 @@
 ## Title: Hooked! 2.0
 ## Notes: Fishing zen mode — one-key fishing, HUD, lure bar, zen clock, gear swap and logbook.|nType /hooked or /hk, or click the minimap button.
 ## Author: Bollie
-## Version: 2.0.0
+## Version: 2.1.0
 ## IconTexture: Interface\AddOns\Hooked\Media\minimap.tga
 ## SavedVariables: Hooked2DB, Hooked2CharDB
 ## LoadSavedVariablesFirst: 1
