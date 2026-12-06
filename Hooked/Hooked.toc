@@ -43,3 +43,4 @@ Fishing/UI/GearWin.lua
 Fishing/UI/Hud.lua
 Fishing/UI/ZenClock.lua
 Fishing/UI/Page.lua
+Fishing/UI/Dex.lua
