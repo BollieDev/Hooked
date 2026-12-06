@@ -54,6 +54,22 @@ SlashCmdList.HOOKED = function(msg)
 		return
 	end
 
+	if (first == "mini" or first == "loot" or first == "top") then
+		local F = H:Get("Fishing")
+		if F and F.Windows and F.Windows:Toggle(first) then return end
+	end
+
+	if first == "dex" then H.Shell:Open("fishdex"); return end
+
+	if first == "session" then
+		local F = H:Get("Fishing")
+		local s = F and F.Catch and F.Catch.session or {}
+		local n = s.catches or 0
+		H:Print("session: %d catches - %d%% perfect - %d pts", n,
+			n > 0 and math.floor(100 * (s.perfects or 0) / n) or 0, s.points or 0)
+		return
+	end
+
 	local tool = first and H.tools[first]
 	if tool then
 		H.Shell:Open(tool.id)
@@ -63,7 +79,7 @@ SlashCmdList.HOOKED = function(msg)
 		return
 	end
 
-	H:Print("usage: /hk [fish|settings|minimap] - tools: |cff8a7d68%s|r", (function()
+	H:Print("usage: /hk [fish|dex|mini|loot|top|session|settings|minimap] - tools: |cff8a7d68%s|r", (function()
 		local ids = {}
 		for _, t in ipairs(H:ToolsOrdered()) do ids[#ids + 1] = t.id end
 		return table.concat(ids, ", ")

@@ -19,6 +19,7 @@ Core/Theme.lua
 Core/DB.lua
 
 Locales/enUS.lua
+Locales/enUS_v1.lua
 
 UI/Widgets.lua
 UI/Toast.lua
@@ -44,3 +45,19 @@ Fishing/UI/Hud.lua
 Fishing/UI/ZenClock.lua
 Fishing/UI/Page.lua
 Fishing/UI/Dex.lua
+Fishing/Modules/Score.lua
+Fishing/UI/Windows.lua
+Fishing/UI/Quests.lua
+Fishing/UI/Anglers.lua
+Legacy/Compat.lua
+Legacy/BountyDefs.lua
+Legacy/Combo.lua
+Legacy/Bounties.lua
+Legacy/Achievements.lua
+Legacy/Leaderboard.lua
+Legacy/Comms.lua
+Legacy/FishEvents.lua
+Legacy/Prices.lua
+Legacy/Trivia.lua
+Legacy/ProfButton.lua
+Legacy/MapPins.lua

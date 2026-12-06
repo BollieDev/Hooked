@@ -179,7 +179,7 @@ function F:OnEnable()
 	-- it - keep names exact.
 	for _, m in ipairs({ self.Engine, self.Catch, self.Audio,
 		self.GearSwap, self.Hud, self.LureBar,
-		self.CtrlBar, self.Zen, self.BagWin }) do
+		self.CtrlBar, self.Zen, self.BagWin, self.Windows }) do
 		if m and m.Init then m:Init(self) end
 	end
 end
@@ -208,6 +208,37 @@ Hooked:RegisterTool{
 		}
 	end,
 	options = { rows = {
+		{ t = "header", label = "Hooked extras" },
+		{ t = "toggle", label = "Session window", desc = "combo, multiplier, session + today stats in fish mode",
+			get = function() return Hooked2DB.settings.mini ~= false end,
+			set = function(v) Hooked2DB.settings.mini = v; if F.Windows then F.Windows:Sync() end end },
+		{ t = "toggle", label = "Zone loot table", desc = "own drop-% for the current subzone in fish mode",
+			get = function() return Hooked2DB.settings.lootWin ~= false end,
+			set = function(v) Hooked2DB.settings.lootWin = v; if F.Windows then F.Windows:Sync() end end },
+		{ t = "toggle", label = "Top catches", desc = "most valuable catches in fish mode",
+			get = function() return Hooked2DB.settings.topCatches ~= false end,
+			set = function(v) Hooked2DB.settings.topCatches = v; if F.Windows then F.Windows:Sync() end end },
+		{ t = "dropdown", label = "Price source", desc = "for top catches", w = 120,
+			items = { { id = "auto", label = "auto" }, { id = "tsm", label = "TSM" }, { id = "auc", label = "Auctioneer" },
+				{ id = "ah", label = "own AH scan" }, { id = "vendor", label = "vendor" } },
+			get = function() return Hooked2DB.settings.priceSource or "auto" end,
+			set = function(v) Hooked2DB.settings.priceSource = v; if F.Windows then F.Windows:RefreshAll() end end },
+		{ t = "toggle", label = "Trophy card", desc = "celebration card on 5-star or record catches",
+			get = function() return Hooked2DB.settings.trophyCard ~= false end,
+			set = function(v) Hooked2DB.settings.trophyCard = v end },
+		{ t = "toggle", label = "Catch map pins", desc = "your catch spots on the world map",
+			get = function() return Hooked2DB.settings.catchMap ~= false end,
+			set = function(v) Hooked2DB.settings.catchMap = v
+				local mp = Hooked:Get("MapPins"); if mp and mp.Refresh then mp:Refresh() end end },
+		{ t = "toggle", label = "Fish trivia", desc = "a fish fact in chat after some catches",
+			get = function() return Hooked2DB.settings.trivia ~= false end,
+			set = function(v) Hooked2DB.settings.trivia = v end },
+		{ t = "slider", label = "Trivia chance", desc = "% chance per catch", min = 5, max = 100, fmt = "%d%%",
+			get = function() return Hooked2DB.settings.triviaChance or 25 end,
+			set = function(v) Hooked2DB.settings.triviaChance = math.floor(v) end },
+		{ t = "toggle", label = "Share with guild & party", desc = "leaderboard, trophies and community events",
+			get = function() return Hooked2DB.settings.comms.guild ~= false end,
+			set = function(v) Hooked2DB.settings.comms.guild = v end },
 		{ t = "header", label = "Windows" },
 		{ t = "toggle", label = "Fishing HUD (cast pill)", desc = "status pill while a pole is equipped",
 			get = function() return F:Settings().hud ~= false end,

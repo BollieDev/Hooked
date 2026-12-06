@@ -84,11 +84,11 @@ function Catch:Record(itemID, link)
 	s.items[itemID] = (s.items[itemID] or 0) + 1
 	if s.items[itemID] > (e.bestSession or 0) then e.bestSession = s.items[itemID] end
 
-	-- shared price watch: catches get priced once the AH scan runs
-	if Hooked.PriceSource then Hooked.PriceSource:Watch(itemID) end
+	if F.Score then F.Score:Apply(catch, itemID, sub) end
 
+	-- PERFECT_CATCH (with streak) is fired by the Combo module
 	ev:Fire("CATCH", catch)
-	if perfect then
+	if perfect and not Hooked:Get("Combo") then
 		ev:Fire("PERFECT_CATCH", { reaction = reaction })
 	end
 	if catch.isTrophy then
